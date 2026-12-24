@@ -97,33 +97,4 @@ empty = "<p>لا توجد فصول بعد. أضف روابط RSS إلى ملف f
 Path("site").mkdir(exist_ok=True)
 Path("site/index.html").write_text(
     PAGE.replace("__NOTE__", note).replace("__ROWS__", rows or empty), encoding="utf-8")
-# ضع رابط RSS لكل رواية في سطر مستقل، والأسطر التي تبدأ بـ # تُتجاهل
-# ابحث عن زر RSS في صفحة الرواية
-# في مواقع ووردبريس أضف /feed/ بعد رابط تصنيف الرواية، مثل:
-# https://example.com/category/novel-name/feed/
-name: update
-on:
-  schedule:
-    - cron: "7,37 * * * *"
-  push:
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-      - run: python3 build.py
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-      - id: deploy
-        uses: actions/deploy-pages@v5
+
